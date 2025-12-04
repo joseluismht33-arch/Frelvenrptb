@@ -1,0 +1,236 @@
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local AvenHubV2 = Instance.new("ScreenGui")
+AvenHubV2.Name = "AvenHubV2"
+AvenHubV2.Parent = PlayerGui
+AvenHubV2.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = AvenHubV2
+MainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+MainFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+MainFrame.Size = UDim2.new(0.4, 0, 0.6, 0)
+MainFrame.Position = UDim2.new(0.3, 0, 0.2, 0)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Name = "TitleLabel"
+TitleLabel.Parent = MainFrame
+TitleLabel.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+TitleLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TitleLabel.Size = UDim2.new(1, 0, 0.1, 0)
+TitleLabel.Font = Enum.Font.SourceSansBold
+TitleLabel.Text = "Aven Hub V2"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextScaled = true
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.PaddingLeft = UDim.new(0.02, 0)
+
+local TabsFrame = Instance.new("Frame")
+TabsFrame.Name = "TabsFrame"
+TabsFrame.Parent = MainFrame
+TabsFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+TabsFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TabsFrame.Size = UDim2.new(1, 0, 0.1, 0)
+TabsFrame.Position = UDim2.new(0, 0, 0.1, 0)
+TabsFrame.LayoutOrder = 1
+
+local TabsLayout = Instance.new("UIListLayout")
+TabsLayout.Parent = TabsFrame
+TabsLayout.FillDirection = Enum.FillDirection.Horizontal
+TabsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+TabsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+TabsLayout.Padding = UDim.new(0, 5)
+
+local ShopTabButton = Instance.new("TextButton")
+ShopTabButton.Name = "ShopTabButton"
+ShopTabButton.Parent = TabsFrame
+ShopTabButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+ShopTabButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ShopTabButton.Size = UDim2.new(0.2, 0, 1, 0)
+ShopTabButton.Font = Enum.Font.SourceSansBold
+ShopTabButton.Text = "Shop"
+ShopTabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ShopTabButton.TextScaled = true
+ShopTabButton.LayoutOrder = 1
+
+local AdminTabButton = Instance.new("TextButton")
+AdminTabButton.Name = "AdminTabButton"
+AdminTabButton.Parent = TabsFrame
+AdminTabButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+AdminTabButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AdminTabButton.Size = UDim2.new(0.2, 0, 1, 0)
+AdminTabButton.Font = Enum.Font.SourceSansBold
+AdminTabButton.Text = "Admin"
+AdminTabButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+AdminTabButton.TextScaled = true
+AdminTabButton.LayoutOrder = 2
+
+local ShopFrame = Instance.new("Frame")
+ShopFrame.Name = "ShopFrame"
+ShopFrame.Parent = MainFrame
+ShopFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+ShopFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ShopFrame.Size = UDim2.new(1, 0, 0.8, 0)
+ShopFrame.Position = UDim2.new(0, 0, 0.2, 0)
+ShopFrame.Visible = true
+
+local ShopItemsFrame = Instance.new("ScrollingFrame")
+ShopItemsFrame.Name = "ShopItemsFrame"
+ShopItemsFrame.Parent = ShopFrame
+ShopItemsFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+ShopItemsFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+ShopItemsFrame.Size = UDim2.new(0.95, 0, 0.9, 0)
+ShopItemsFrame.Position = UDim2.new(0.025, 0, 0.05, 0)
+ShopItemsFrame.CanvasSize = UDim2.new(0, 0, 2, 0)
+
+local ShopItemsLayout = Instance.new("UIListLayout")
+ShopItemsLayout.Parent = ShopItemsFrame
+ShopItemsLayout.FillDirection = Enum.FillDirection.Vertical
+ShopItemsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ShopItemsLayout.Padding = UDim.new(0, 5)
+
+local AdminFrame = Instance.new("Frame")
+AdminFrame.Name = "AdminFrame"
+AdminFrame.Parent = MainFrame
+AdminFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+AdminFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AdminFrame.Size = UDim2.new(1, 0, 0.8, 0)
+AdminFrame.Position = UDim2.new(0, 0, 0.2, 0)
+AdminFrame.Visible = false
+
+local AdminCommandsFrame = Instance.new("ScrollingFrame")
+AdminCommandsFrame.Name = "AdminCommandsFrame"
+AdminCommandsFrame.Parent = AdminFrame
+AdminCommandsFrame.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+AdminCommandsFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+AdminCommandsFrame.Size = UDim2.new(0.95, 0, 0.9, 0)
+AdminCommandsFrame.Position = UDim2.new(0.025, 0, 0.05, 0)
+AdminCommandsFrame.CanvasSize = UDim2.new(0, 0, 2, 0)
+
+local AdminCommandsLayout = Instance.new("UIListLayout")
+AdminCommandsLayout.Parent = AdminCommandsFrame
+AdminCommandsLayout.FillDirection = Enum.FillDirection.Vertical
+AdminCommandsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+AdminCommandsLayout.Padding = UDim.new(0, 5)
+
+local Items = {
+    {Name = "Radio", Price = 100, Description = "Listen to music!"},
+    {Name = "Boombox", Price = 500, Description = "Play loud music!"},
+    {Name = "Car", Price = 1000, Description = "Drive around!"},
+}
+
+local function createShopItem(itemData)
+    local itemFrame = Instance.new("Frame")
+    itemFrame.Name = itemData.Name
+    itemFrame.Parent = ShopItemsFrame
+    itemFrame.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+    itemFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    itemFrame.Size = UDim2.new(0.95, 0, 0.15, 0)
+
+    local NameLabel = Instance.new("TextLabel")
+    NameLabel.Name = "NameLabel"
+    NameLabel.Parent = itemFrame
+    NameLabel.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    NameLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    NameLabel.Size = UDim2.new(0.3, 0, 0.3, 0)
+    NameLabel.Position = UDim2.new(0.02, 0, 0.05, 0)
+    NameLabel.Font = Enum.Font.SourceSansBold
+    NameLabel.Text = itemData.Name
+    NameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    NameLabel.TextScaled = true
+
+    local PriceLabel = Instance.new("TextLabel")
+    PriceLabel.Name = "PriceLabel"
+    PriceLabel.Parent = itemFrame
+    PriceLabel.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    PriceLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    PriceLabel.Size = UDim2.new(0.3, 0, 0.3, 0)
+    PriceLabel.Position = UDim2.new(0.02, 0, 0.4, 0)
+    PriceLabel.Font = Enum.Font.SourceSansBold
+    PriceLabel.Text = "Price: $" .. itemData.Price
+    PriceLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    PriceLabel.TextScaled = true
+
+    local DescriptionLabel = Instance.new("TextLabel")
+    DescriptionLabel.Name = "DescriptionLabel"
+    DescriptionLabel.Parent = itemFrame
+    DescriptionLabel.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    DescriptionLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    DescriptionLabel.Size = UDim2.new(0.6, 0, 0.3, 0)
+    DescriptionLabel.Position = UDim2.new(0.35, 0, 0.05, 0)
+    DescriptionLabel.Font = Enum.Font.SourceSansBold
+    DescriptionLabel.Text = itemData.Description
+    DescriptionLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    DescriptionLabel.TextScaled = true
+    DescriptionLabel.TextWrapped = true
+
+    local BuyButton = Instance.new("TextButton")
+    BuyButton.Name = "BuyButton"
+    BuyButton.Parent = itemFrame
+    BuyButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+    BuyButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    BuyButton.Size = UDim2.new(0.2, 0, 0.4, 0)
+    BuyButton.Position = UDim2.new(0.35, 0, 0.4, 0)
+    BuyButton.Font = Enum.Font.SourceSansBold
+    BuyButton.Text = "Buy"
+    BuyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    BuyButton.TextScaled = true
+
+    BuyButton.MouseButton1Click:Connect(function()
+        local coins = LocalPlayer:FindFirstChild("leaderstats"):FindFirstChild("Coins")
+        if coins and coins.Value >= itemData.Price then
+            coins.Value = coins.Value - itemData.Price
+            print("Purchased " .. itemData.Name)
+        else
+            print("Not enough coins!")
+        end
+    end)
+end
+
+for _, itemData in ipairs(Items) do
+    createShopItem(itemData)
+end
+
+local function createAdminCommand(commandName, commandFunction)
+    local commandButton = Instance.new("TextButton")
+    commandButton.Name = commandName
+    commandButton.Parent = AdminCommandsFrame
+    commandButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+    commandButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+    commandButton.Size = UDim2.new(0.95, 0, 0.1, 0)
+    commandButton.Font = Enum.Font.SourceSansBold
+    commandButton.Text = commandName
+    commandButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    commandButton.TextScaled = true
+
+    commandButton.MouseButton1Click:Connect(commandFunction)
+end
+
+createAdminCommand("Heal", function()
+    LocalPlayer.Character.Humanoid.Health = LocalPlayer.Character.Humanoid.MaxHealth
+end)
+
+createAdminCommand("Give Coins", function()
+    local coins = LocalPlayer:FindFirstChild("leaderstats"):FindFirstChild("Coins")
+    if coins then
+        coins.Value = coins.Value + 500
+    end
+end)
+
+ShopTabButton.MouseButton1Click:Connect(function()
+    ShopFrame.Visible = true
+    AdminFrame.Visible = false
+end)
+
+AdminTabButton.MouseButton1Click:Connect(function()
+    ShopFrame.Visible = false
+    AdminFrame.Visible = true
+end)
